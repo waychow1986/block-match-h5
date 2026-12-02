@@ -138,14 +138,14 @@
   color: #8ff0bd;
 }
 
-/* “待定”标注：原型里出现、意图没有的规则 */
+/* 规则编号标注：原型里出现、意图没有的规则（第 2 轮起均已定，默认隐藏） */
 .tbd {
   display: inline-block;
   margin-left: 4px;
   padding: 0 5px;
-  border: 1px dashed #ffb224;
+  border: 1px dashed #6fcf9e;
   border-radius: 4px;
-  color: #ffb224;
+  color: #6fcf9e;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.5;

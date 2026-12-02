@@ -46,6 +46,7 @@
 | 4 | `src/app.ts` | 修改 | `mountGame` 创建 `GameShell`；签名与返回值不变（`state` 仍为闯关一局的状态） | — |
 | 4 | `src/styles/main.css` | 修改 | 追加页签、状态卡、模式面板、提示层扩展样式（取自原型 `proto.css` 的产品部分，去掉 `.tbd`、`.proto-panel`） | LF-001–LF-010、FR-032 |
 | 4 | `tests/integration/daily.test.ts` | 新增 | 模式切换与保留、每日一局全流程、提示层、闯关隔离、存储不可用 | AC-1、AC-4–AC-7、AC-10、AC-13、AC-14 |
+| 4 | `tests/integration/dailyHelpers.ts` | 新增 | 两个每日集成测试共用的读取棋盘、选步、打完一局等辅助（实现时拆出） | — |
 | 5 | `src/ui/shell.ts`、`src/ui/modes.ts` | 修改 | 跨天判定（第 4.1 节） | FR-010、FR-021、A-5 |
 | 5 | `tests/integration/dailyDay.test.ts` | 新增 | 0 点前后、未走步/已走步、闯关模式下跨天、页面重新可见 | AC-3、AC-8 |
 | 6 | `e2e/daily-helpers.ts` 与 `e2e/daily-*.spec.ts` | 新增 | 端到端用例（第 6.4 节） | AC-1–AC-14 |
@@ -90,17 +91,22 @@ main.game[data-mode="level|daily"]
 ```ts
 interface PlayMode {
   readonly hudFields: readonly HudField[];      // 闯关 LEVEL_FIELDS；每日 DAILY_FIELDS
+  readonly card?: HTMLElement;                  // 信息栏上方的元素（每日：状态卡）
   firstGame(): GameState;                       // 面板创建时的第一局
-  /** 每次有效交换、状态已更新后立即调用（动画开始前），返回信息栏额外取值 */
-  recordSwap(state: GameState): Partial<HudValues>;
-  /** 一局结束、停顿后显示提示层；restart(next) 换成新的一局并解除忙碌 */
-  showOutcome(overlay: Overlay, state: GameState, ui: { restart(next: GameState): void; playSound(kind: 'cleared' | 'failed'): void }): void;
+  /** 每次有效交换、状态已更新后立即调用（动画开始前） */
+  recordSwap(state: GameState): void;
+  /** 信息栏额外取值（闯关：历史最高分），交换后与每次渲染时读取 */
+  hudExtras(): Partial<HudValues>;
+  /** 一局结束、停顿后显示提示层；restart(next) 换成新的一局并解除忙碌；active 为面板是否可见（隐藏时不移焦点） */
+  showOutcome(overlay: Overlay, state: GameState, ui: { restart(next: GameState): void; playSound(kind: 'cleared' | 'failed'): void; readonly active: boolean }): void;
   /** 面板重新渲染时的额外刷新（每日：状态卡、页签标记） */
   rendered?(state: GameState): void;
+  /** 棋盘不再忙碌时调用（每日：忙碌结束后复核日期，第 4.1 节） */
+  idle?(): void;
 }
 ```
 
-  - `levelMode(rng, highScore, reachedLevel)`：`firstGame` = `createGame(rng, max(1, reachedLevel.value))`；`recordSwap` = `highScore.offer(score)`，`levelCleared` 时 `reachedLevel.offer(level + 1)`，返回 `{ highScore }`；`showOutcome` = 现状 `overlay.show(...)`，“下一关”→`nextLevel`、“重玩本关”→`retryLevel`，音效同现状。即把现状 `GameController` 中这几行原样搬入，不改任何取值或时机。
+  - `levelMode(rng, highScore, reachedLevel)`：`firstGame` = `createGame(rng, max(1, reachedLevel.value))`；`recordSwap` = `highScore.offer(score)`，`levelCleared` 时 `reachedLevel.offer(level + 1)`；`hudExtras` 返回 `{ highScore }`；`showOutcome` = 现状 `overlay.show(...)`，“下一关”→`nextLevel`、“重玩本关”→`retryLevel`，音效同现状。即把现状 `GameController` 中这几行原样搬入，不改任何取值或时机。
   - `dailyMode(...)`：见第 4 节。
 - **`ModeTabs`（`src/ui/modeTabs.ts`）**：两个页签按钮、`select(mode)`、`setDailyDone(done)`；点击回调交给外壳。
 - **`DailyCard`（`src/ui/dailyCard.ts`）**：`update({ date, best, done, streak })`。
@@ -117,7 +123,7 @@ interface PlayMode {
 `dailyMode(store, onChange)`（`store` 为每日成绩存储，`onChange` 通知外壳刷新页签标记）持有本局的 `date`（日期键）与 `bestAtStart`（本局开始时该日期的最好成绩）。
 
 - `firstGame()` / 每次新的一局：`date = localDateKey(new Date())`，`bestAtStart = store.day(date).best`，`createDailyGame(date, nextId)`（得分 0、22 步、目标 2500、今天的初始棋盘；FR-007、FR-014）。
-- `recordSwap(state)`：`store.offerScore(date, state.score)`（FR-016：每次有效交换后立即，按本局得分）；`state.phase === 'levelCleared'` 时 `store.complete(date)`（FR-012、FR-017–FR-019）；随后刷新状态卡与页签标记；返回 `{}`（每日信息栏没有额外项）。不触碰闯关的 `highScore`、`reachedLevel`（FR-029）。
+- `recordSwap(state)`：`store.offerScore(date, state.score)`（FR-016：每次有效交换后立即，按本局得分）；`state.phase === 'levelCleared'` 时 `store.complete(date)`（FR-012、FR-017–FR-019）；随后刷新状态卡与页签标记；`hudExtras` 返回 `{}`（每日信息栏没有额外项）。不触碰闯关的 `highScore`、`reachedLevel`（FR-029）。
 - `showOutcome`：`levelCleared` → `overlay.showDaily({ kind: 'dailyCleared', ... })` + 过关音效；`levelFailed` → `dailyFailed` + 本关失败音效（FR-012）。`newRecord = state.score > bestAtStart`（FR-024）。按钮：“再玩一次/再试一次”→`restart(新的一局)`（新的一局按当时日期，跨天后即新一天，FR-025）；“回到闯关”→见第 3.3 节。
 - 本局得分达到 2500 即结束（含最后一步），由现有 `swapTiles` 判定，不改（R1、A-1）。一局进行中没有“重新开始”（FR-013）。
 

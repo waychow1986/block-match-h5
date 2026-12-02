@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出每日挑战编码计划：纯前端，按本地日期种子（FNV-1a + mulberry32）生成每日棋盘并固定黄金值，新存储键 swap-match.daily（字段级格式与校验），闯关与每日各一个控制器实例以保留进行中的一局，0 点定时器加复核处理跨天；可测性用 Playwright page.clock 与真实打完（实测单次完成率 96%），不加测试专用入口；依赖与部署声明不变，新增开发者命令（含 functionalTests），无需人决定的事项。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/003-v1/plan.md",
+    ".ai-delivery/features/003-v1/runtime/deployment.json"
+  ]
+}

@@ -1,7 +1,8 @@
 import { mulberry32, randomSeed, type Rng } from './game/rng';
 import type { GameState } from './game/game';
 import { browserStorage, createHighScoreStore, createLevelStore, type StorageLike } from './storage/highScore';
-import { GameController } from './ui/controller';
+import { createDailyStore } from './storage/dailyRecord';
+import { GameShell } from './ui/shell';
 
 export interface MountOptions {
   /** Injectable randomness for tests; defaults to a crypto-seeded generator. */
@@ -18,17 +19,17 @@ export interface GameHandle {
 export function mountGame(root: HTMLElement, options: MountOptions = {}): GameHandle {
   const rng = options.rng ?? mulberry32(randomSeed());
   const storage = options.storage !== undefined ? options.storage : browserStorage();
-  const controller = new GameController(
-    root.ownerDocument,
-    rng,
-    createHighScoreStore(storage),
-    createLevelStore(storage),
-  );
-  root.append(controller.element);
+  const shell = new GameShell(root.ownerDocument, rng, {
+    highScore: createHighScoreStore(storage),
+    reachedLevel: createLevelStore(storage),
+    daily: createDailyStore(storage),
+  });
+  root.append(shell.element);
   return {
+    /** The level-mode game (unchanged meaning). */
     get state() {
-      return controller.state;
+      return shell.level.state;
     },
-    destroy: () => controller.destroy(),
+    destroy: () => shell.destroy(),
   };
 }

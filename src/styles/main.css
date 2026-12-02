@@ -348,3 +348,195 @@ body {
   color: #fff;
   cursor: pointer;
 }
+
+/* ---- Daily challenge (delivery 003): mode tabs, panels, status card, daily prompt ---- */
+
+[hidden] {
+  display: none !important;
+}
+
+/* A mode panel fills the rest of the first screen, like the first screen did before (TD-015). */
+.mode-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mode-tabs {
+  flex: none;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: #22222e;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 4px rgb(0 0 0 / 50%);
+}
+
+.mode-tab {
+  position: relative;
+  min-height: 36px;
+  min-width: 96px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #c9c9d6;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mode-tab:hover {
+  color: #fff;
+}
+
+.mode-tab:focus-visible {
+  outline: 2px solid #ffd45c;
+  outline-offset: 2px;
+}
+
+.mode-tab[aria-selected='true'] {
+  background: #3e63dd;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 40%);
+}
+
+.tab-dot {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5a5f;
+}
+
+.tab-check {
+  margin-left: 4px;
+  color: #6fcf9e;
+  font-weight: 700;
+}
+
+.mode-tab[aria-selected='true'] .tab-check {
+  color: #d9ffe9;
+}
+
+.daily-card {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  width: 100%;
+  max-width: 640px;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #2c2c40, #252536);
+  border: 1px solid #3a3a52;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.daily-date {
+  font-weight: 600;
+  color: #ffd45c;
+  white-space: nowrap;
+}
+
+.daily-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.daily-item .k {
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.daily-item .v {
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge-todo {
+  background: #3a3a52;
+  color: #c9c9d6;
+}
+
+.badge-done {
+  background: #1f4d36;
+  color: #8ff0bd;
+}
+
+.daily-streak {
+  color: #ffa057;
+}
+
+.daily-streak .v {
+  color: #ffbf8a;
+}
+
+.overlay-dailyCleared .overlay-card,
+.overlay-dailyFailed .overlay-card {
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 18px 22px;
+  text-align: center;
+}
+
+.overlay-sub,
+.overlay-streak {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.overlay-streak {
+  color: #ffbf8a;
+  opacity: 1;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.overlay-action.secondary {
+  background: #4a4a66;
+}
+
+.new-best {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #f5b300;
+  color: #222;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.overlay-dailyCleared .overlay-title {
+  color: #8ff0bd;
+}

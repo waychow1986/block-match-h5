@@ -1,0 +1,13 @@
+Service workers: 0
+A 提示层 今日挑战完成 | 12月2日 每日挑战 | 本次得分 2680新纪录 | 今天最好成绩 2680 | 连续完成 1 天 · 最长 1 天 | 再玩一次 | 回到闯关
+A 状态卡 12月2日 每日挑战 | 今天最好成绩 | 2680 | ✓ 今天已完成 | 连续完成 | 1 | 天 · 最长 | 1 | 天
+全部网络请求（含加载、游玩、刷新）：
+[load] GET document https://cand-6a87a2d18387.eastus2.cloudapp.azure.com/
+[load] GET script https://cand-6a87a2d18387.eastus2.cloudapp.azure.com/assets/index-C-q-YDzy.js
+[load] GET stylesheet https://cand-6a87a2d18387.eastus2.cloudapp.azure.com/assets/index-Pk4J9HMa.css
+[reload] GET document https://cand-6a87a2d18387.eastus2.cloudapp.azure.com/
+[reload] GET script https://cand-6a87a2d18387.eastus2.cloudapp.azure.com/assets/index-C-q-YDzy.js
+[reload] GET stylesheet https://cand-6a87a2d18387.eastus2.cloudapp.azure.com/assets/index-Pk4J9HMa.css
+游玩阶段请求数: 0  非 GET 请求数: 0  非同源请求数: 0
+B（另一个浏览器）状态卡 12月2日 每日挑战 | 今天最好成绩 | 0 | 今天未完成 页签 todo localStorage {}
+A 清除本站数据后 状态卡 12月2日 每日挑战 | 今天最好成绩 | 0 | 今天未完成 页签 todo localStorage {}

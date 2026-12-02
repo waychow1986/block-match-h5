@@ -1,30 +1,12 @@
 {
-  "schemaVersion" : 1,
+  "schemaVersion" : 2,
   "cases" : [ {
-    "id" : "SMK-001",
-    "title" : "鼠标从打开页面玩到第 1 关结束并出现与分数相符的结束提示画面",
-    "path" : "SMK-001",
+    "id" : "SMK-003",
+    "title" : "每日挑战主流程：鼠标/触摸进入每日挑战、玩完一次、回到闯关，反复挑战与模式切换保留",
+    "command" : "npm ci --no-audit --no-fund && PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}\" E2E_BASE_URL=\"$AIDH_SERVICE_WEB_URL\" npx playwright test e2e/daily-play.spec.ts",
     "source" : {
-      "deliveryId" : "DLV-20261126-14798E1AFEC3",
-      "scenario" : "TS-01"
+      "deliveryId" : "DLV-20261202-6A87A2D18387"
     },
-    "lastRun" : {
-      "seconds" : 31,
-      "deliveryId" : "DLV-20261127-5E1CB775C860",
-      "at" : "2026-11-27T04:05:35.600949400Z"
-    }
-  }, {
-    "id" : "SMK-002",
-    "title" : "手机只用手指滑动交换玩到一关结束，轻点按钮后继续用手指交换",
-    "path" : "SMK-002",
-    "source" : {
-      "deliveryId" : "DLV-20261127-5E1CB775C860",
-      "scenario" : "TS-02"
-    },
-    "lastRun" : {
-      "seconds" : 38,
-      "deliveryId" : "DLV-20261127-5E1CB775C860",
-      "at" : "2026-11-27T04:06:27.147995500Z"
-    }
+    "lastSeconds" : null
   } ]
 }

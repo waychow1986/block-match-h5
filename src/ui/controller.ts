@@ -1,14 +1,12 @@
 import { isAdjacent, samePos, tileAt, type Pos } from '../game/board';
 import { refillStart, type RoundStep } from '../game/cascade';
 import { COLS, ROWS } from '../game/levels';
-import { createGame, hintMove, nextLevel, retryLevel, swapTiles, type GameState } from '../game/game';
+import { hintMove, swapTiles, type GameState } from '../game/game';
 import type { Rng } from '../game/rng';
-import type { MaxStore } from '../storage/highScore';
-import { createSound, type Sound } from '../audio/sound';
+import type { Sound } from '../audio/sound';
 import { BoardView } from './boardView';
-import { Hud } from './hud';
+import { Hud, type HudField, type HudValues } from './hud';
 import { attachSwapInput } from './input';
-import { createIntro, createTitle } from './intro';
 import { Overlay } from './overlay';
 import {
   FALL_MS,
@@ -27,10 +25,40 @@ const ICON_SOUND =
 const ICON_MUTED =
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
-/** Events whose handlers may start Web Audio (HTML user activation, plus click). */
-const UNLOCK_EVENTS = ['touchend', 'pointerup', 'click', 'keydown', 'mousedown'] as const;
+/** What the controller needs from the outside when one game of a mode ends. */
+export interface OutcomeUi {
+  /** Replaces the ended game with `next` and makes the board playable again. */
+  restart(next: GameState): void;
+  playSound(kind: 'cleared' | 'failed'): void;
+  /** Whether the panel is the one shown (no focus moves into a hidden panel). */
+  readonly active: boolean;
+}
 
-/** Glue between game rules and the DOM. Input is ignored (not queued) while busy. */
+/** Everything that differs between level mode and the daily challenge (plan §3.2). */
+export interface PlayMode {
+  readonly hudFields: readonly HudField[];
+  /** Optional element above the HUD (the daily status card). */
+  readonly card?: HTMLElement;
+  /** The game shown when the panel is created. */
+  firstGame(): GameState;
+  /** Called right after each valid swap, before its animation. */
+  recordSwap(state: GameState): void;
+  /** HUD values beyond level/score/target/moves (level mode: high score). */
+  hudExtras(): Partial<HudValues>;
+  /** Shows the end prompt of a finished game. */
+  showOutcome(overlay: Overlay, state: GameState, ui: OutcomeUi): void;
+  /** Called after every full render of a game. */
+  rendered?(state: GameState): void;
+  /** Called whenever the board stops being busy. */
+  idle?(): void;
+}
+
+/**
+ * One game of one mode, glued to its own panel (HUD, board, prompt). Input is
+ * ignored (not queued) while busy. An inactive (hidden) panel keeps its game,
+ * finishes animations in progress, but plays no sound, shows no idle hint and
+ * moves no focus (A-3).
+ */
 export class GameController {
   state: GameState;
   readonly hud: Hud;
@@ -39,17 +67,14 @@ export class GameController {
   readonly element: HTMLElement;
   readonly muteButton: HTMLButtonElement;
   private readonly wrap: HTMLElement;
-  private readonly sound: Sound;
   private busy = false;
+  private active = true;
+  private paintMute: () => void = () => {};
   /** First tile of a tap-tap swap (A-11). */
   private selected: Pos | null = null;
   private timers = new Set<ReturnType<typeof setTimeout>>();
   private hintTimer: ReturnType<typeof setTimeout> | null = null;
   private detachInput: () => void;
-  private readonly unlockAudio = (): void => this.sound.unlock();
-  private readonly onVisibility = (): void => {
-    if (this.doc.visibilityState !== 'hidden') this.sound.resume();
-  };
   /** Any press or key restarts the idle countdown; a press also clears a shown hint (TD-016). */
   private readonly onActivity = (e: Event): void => {
     if (e.type === 'pointerdown') this.boardView.showHint([]);
@@ -59,14 +84,14 @@ export class GameController {
   constructor(
     private readonly doc: Document,
     private readonly rng: Rng,
-    private readonly highScore: MaxStore,
-    private readonly reachedLevel: MaxStore,
+    private readonly sound: Sound,
+    private readonly mode: PlayMode,
   ) {
-    this.state = createGame(rng, Math.max(1, reachedLevel.value));
-    this.sound = createSound(doc.defaultView);
-    this.element = doc.createElement('main');
-    this.element.className = 'game';
-    this.hud = new Hud(doc);
+    this.state = mode.firstGame();
+    this.element = doc.createElement('div');
+    this.element.className = 'mode-pane';
+    this.element.setAttribute('role', 'tabpanel');
+    this.hud = new Hud(doc, mode.hudFields);
     this.muteButton = this.createMuteButton();
     this.hud.element.append(this.muteButton);
     const area = doc.createElement('div');
@@ -77,20 +102,14 @@ export class GameController {
     this.wrap.append(this.boardView.element);
     area.append(this.wrap);
     this.overlay = new Overlay(doc, this.wrap);
-    // First screen: title, HUD and the board in the space left (TD-015); "怎么玩" below it.
-    const screen = doc.createElement('div');
-    screen.className = 'first-screen';
-    screen.append(createTitle(doc), this.hud.element, area);
-    this.element.append(screen, createIntro(doc));
+    // Panel: [status card], HUD and the board in the space left (TD-015).
+    if (mode.card) this.element.append(mode.card);
+    this.element.append(this.hud.element, area);
     this.detachInput = attachSwapInput(this.boardView.element, ROWS, COLS, {
       positionOf: (el) => this.boardView.positionOf(el),
       onTap: (tile) => this.onTap(tile),
       onSwap: (from, to) => this.onDragSwap(from, to),
     });
-    // Audio may only start in a user-activation event (TD-010); a finger's pointerdown is not one.
-    // Capture listeners on the document run before the board's own pointerup swap handler.
-    for (const type of UNLOCK_EVENTS) doc.addEventListener(type, this.unlockAudio, true);
-    doc.addEventListener('visibilitychange', this.onVisibility);
     doc.addEventListener('pointerdown', this.onActivity, true);
     doc.addEventListener('keydown', this.onActivity, true);
     this.render();
@@ -111,7 +130,36 @@ export class GameController {
       paint();
     });
     paint();
+    this.paintMute = paint;
     return btn;
+  }
+
+  get isBusy(): boolean {
+    return this.busy;
+  }
+
+  get isActive(): boolean {
+    return this.active;
+  }
+
+  /**
+   * Shows or hides the panel. Hiding stops the idle hint; showing repaints the
+   * shared mute state (A-4) and restarts the idle countdown.
+   */
+  setActive(active: boolean): void {
+    this.active = active;
+    this.element.hidden = !active;
+    if (active) this.paintMute();
+    else this.boardView.showHint([]);
+    this.restartHint();
+  }
+
+  /** Replaces the game (closing any prompt) and makes the board playable. */
+  restart(next: GameState): void {
+    this.overlay.hide();
+    this.state = next;
+    this.render();
+    this.setBusy(false);
   }
 
   private render(): void {
@@ -123,8 +171,9 @@ export class GameController {
       score: this.state.score,
       target: this.state.target,
       movesLeft: this.state.movesLeft,
-      highScore: this.highScore.value,
+      ...this.mode.hudExtras(),
     });
+    this.mode.rendered?.(this.state);
   }
 
   private setBusy(b: boolean): void {
@@ -133,6 +182,7 @@ export class GameController {
     this.busy = b;
     this.boardView.setBusy(b);
     this.restartHint();
+    if (!b) this.mode.idle?.();
   }
 
   /**
@@ -142,10 +192,10 @@ export class GameController {
   private restartHint(): void {
     if (this.hintTimer !== null) clearTimeout(this.hintTimer);
     this.hintTimer = null;
-    if (this.busy || this.state.phase !== 'playing') return;
+    if (!this.active || this.busy || this.state.phase !== 'playing') return;
     this.hintTimer = setTimeout(() => {
       this.hintTimer = null;
-      if (this.busy || this.state.phase !== 'playing') return;
+      if (!this.active || this.busy || this.state.phase !== 'playing') return;
       const move = hintMove(this.state.grid);
       if (move) this.boardView.showHint(move.map((p) => tileAt(this.state.grid, p)!.id));
     }, HINT_DELAY_MS);
@@ -209,12 +259,11 @@ export class GameController {
     }
     let score = this.state.score;
     this.state = outcome.state;
-    this.highScore.offer(this.state.score);
-    if (this.state.phase === 'levelCleared') this.reachedLevel.offer(this.state.level + 1);
-    this.hud.update({ movesLeft: this.state.movesLeft, highScore: this.highScore.value });
+    this.mode.recordSwap(this.state);
+    this.hud.update({ movesLeft: this.state.movesLeft, ...this.mode.hudExtras() });
     const { steps, shuffle } = outcome.resolution;
     // The first removal sound starts with the swap itself, so it answers the gesture at once.
-    if (steps[0]) this.sound.playRemove(0);
+    if (steps[0] && this.active) this.sound.playRemove(0);
     let t = SWAP_MS;
     steps.forEach((step, i) => {
       const from = score;
@@ -245,7 +294,7 @@ export class GameController {
   private playRound(step: RoundStep, from: number, to: number, round: number): void {
     this.boardView.markRemoving(step.removed.map((r) => r.id));
     // Round 0's sound already started with the swap itself.
-    if (round > 0) this.sound.playRemove(round);
+    if (round > 0 && this.active) this.sound.playRemove(round);
     this.hud.countScore(from, to, SCORE_COUNT_MS);
     this.showGain(step);
     this.later(REMOVE_MS, () => {
@@ -274,13 +323,17 @@ export class GameController {
 
   private showOutcome(): void {
     this.hud.stopCount();
-    const kind = this.state.phase === 'levelCleared' ? 'levelCleared' : 'levelFailed';
-    if (kind === 'levelCleared') this.sound.playLevelCleared();
-    else this.sound.playGameOver();
-    this.overlay.show(kind, this.state.level, this.state.score, () => {
-      this.state = kind === 'levelCleared' ? nextLevel(this.state, this.rng) : retryLevel(this.state, this.rng);
-      this.render();
-      this.setBusy(false);
+    const self = this;
+    this.mode.showOutcome(this.overlay, this.state, {
+      restart: (next) => this.restart(next),
+      playSound: (kind) => {
+        if (!this.active) return;
+        if (kind === 'cleared') this.sound.playLevelCleared();
+        else this.sound.playGameOver();
+      },
+      get active() {
+        return self.active;
+      },
     });
   }
 
@@ -289,12 +342,9 @@ export class GameController {
     this.timers.clear();
     this.hud.stopCount();
     this.detachInput();
-    for (const type of UNLOCK_EVENTS) this.doc.removeEventListener(type, this.unlockAudio, true);
-    this.doc.removeEventListener('visibilitychange', this.onVisibility);
     this.doc.removeEventListener('pointerdown', this.onActivity, true);
     this.doc.removeEventListener('keydown', this.onActivity, true);
     if (this.hintTimer !== null) clearTimeout(this.hintTimer);
-    this.sound.setMuted(true);
     this.element.remove();
   }
 }

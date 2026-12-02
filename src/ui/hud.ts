@@ -6,12 +6,25 @@ export interface HudValues {
   highScore: number;
 }
 
-const FIELDS: { key: keyof HudValues; label: string }[] = [
+export interface HudField {
+  key: keyof HudValues;
+  label: string;
+}
+
+/** Level-mode HUD: unchanged five items (FR-030). */
+export const LEVEL_FIELDS: readonly HudField[] = [
   { key: 'level', label: '当前关卡' },
   { key: 'score', label: '本关得分' },
   { key: 'target', label: '本关目标分数' },
   { key: 'movesLeft', label: '剩余步数' },
   { key: 'highScore', label: '历史最高分' },
+];
+
+/** Daily-challenge HUD: score, target and moves left only (FR-023). */
+export const DAILY_FIELDS: readonly HudField[] = [
+  { key: 'score', label: '本局得分' },
+  { key: 'target', label: '目标分数' },
+  { key: 'movesLeft', label: '剩余步数' },
 ];
 
 export class Hud {
@@ -21,10 +34,13 @@ export class Hud {
   /** Final value of the score count-up in progress, or null when not counting (TD-007). */
   private countTo: number | null = null;
 
-  constructor(private readonly doc: Document) {
+  constructor(
+    private readonly doc: Document,
+    fields: readonly HudField[] = LEVEL_FIELDS,
+  ) {
     this.element = doc.createElement('header');
     this.element.className = 'hud';
-    for (const f of FIELDS) {
+    for (const f of fields) {
       const stat = doc.createElement('div');
       stat.className = `stat stat-${f.key}`;
       const label = doc.createElement('span');

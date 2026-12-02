@@ -1,0 +1,235 @@
+/* 原型新增样式：模式页签、每日挑战状态卡、结束提示层扩展、待定标注、原型控制面板。 */
+
+/* 模式页签（闯关 / 每日挑战） */
+.mode-tabs {
+  flex: none;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: #22222e;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 4px rgb(0 0 0 / 50%);
+}
+.mode-tab {
+  position: relative;
+  min-height: 36px;
+  min-width: 96px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #c9c9d6;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.mode-tab[aria-selected='true'] {
+  background: #3e63dd;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 40%);
+}
+.tab-dot {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5a5f;
+}
+.tab-check {
+  margin-left: 4px;
+  color: #6fcf9e;
+  font-weight: 700;
+}
+.mode-tab[aria-selected='true'] .tab-check {
+  color: #d9ffe9;
+}
+
+/* 每日挑战状态卡 */
+.daily-card {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  width: 100%;
+  max-width: 640px;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #2c2c40, #252536);
+  border: 1px solid #3a3a52;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.daily-date {
+  font-weight: 600;
+  color: #ffd45c;
+}
+.daily-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+.daily-item .k {
+  opacity: 0.7;
+  font-size: 12px;
+}
+.daily-item .v {
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.badge-todo {
+  background: #3a3a52;
+  color: #c9c9d6;
+}
+.badge-done {
+  background: #1f4d36;
+  color: #8ff0bd;
+}
+.streak {
+  color: #ffa057;
+}
+.streak .v {
+  color: #ffbf8a;
+}
+
+/* 结束提示层扩展 */
+.overlay-card {
+  max-width: calc(100% - 24px);
+  text-align: center;
+}
+.overlay-sub {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.overlay-action.secondary {
+  background: #4a4a66;
+}
+.new-best {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #f5b300;
+  color: #222;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.overlay-daily-cleared .overlay-title {
+  color: #8ff0bd;
+}
+
+/* 规则编号标注：原型里出现、意图没有的规则（第 2 轮起均已定，默认隐藏） */
+.tbd {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border: 1px dashed #6fcf9e;
+  border-radius: 4px;
+  color: #6fcf9e;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: help;
+}
+body.hide-tbd .tbd {
+  display: none;
+}
+
+/* 原型控制面板（不属于产品界面） */
+.proto-panel {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+  z-index: 100;
+  width: min(300px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  background: #fffbe6;
+  color: #333;
+  border: 2px dashed #c48f00;
+  border-radius: 10px;
+  font-size: 13px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 50%);
+}
+.proto-panel summary {
+  padding: 8px 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.proto-panel .body {
+  padding: 0 10px 10px;
+}
+.proto-panel h3 {
+  margin: 8px 0 4px;
+  font-size: 13px;
+}
+.proto-panel button {
+  margin: 2px 2px 2px 0;
+  padding: 4px 8px;
+  border: 1px solid #c48f00;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.proto-panel button.on {
+  background: #ffd45c;
+  font-weight: 700;
+}
+.proto-panel p {
+  margin: 4px 0;
+  color: #555;
+}
+.proto-panel a {
+  color: #2d4bb0;
+}
+
+/* 存储不可用时（仅原型面板中模拟）无界面变化，只在面板中说明 */
+.intro .note {
+  margin-top: 6px;
+  opacity: 0.75;
+  font-size: 13px;
+}
+
+.mode-row {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mode-tab .tbd {
+  position: absolute;
+  top: -10px;
+  right: -14px;
+}
+[hidden] {
+  display: none !important;
+}
+.overlay-card .tbd-row {
+  display: flex;
+  gap: 4px;
+}

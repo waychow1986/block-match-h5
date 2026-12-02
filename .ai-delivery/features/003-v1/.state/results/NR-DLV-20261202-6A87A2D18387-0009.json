@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出每日挑战产品规格：32 条功能需求（含原型第 2 轮已定规则 R1–R9）、AC-1–AC-14 覆盖表、10 条观感检查点、8 条假设与范围外边界，无需新的业务决定。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/003-v1/spec.md"]
+}

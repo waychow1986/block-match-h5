@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>方块换换（原型：每日挑战）</title>
+    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="proto.css" />
+  </head>
+  <body class="hide-tbd">
+    <main class="game">
+      <div class="first-screen">
+        <h1 class="game-title">方块换换</h1>
+
+        <!-- 新增：模式页签。闯关为打开页面时的默认模式。 -->
+        <div class="mode-row">
+        <div class="mode-tabs" role="tablist" aria-label="游戏模式">
+          <button class="mode-tab" role="tab" id="tab-level" data-mode="level" aria-selected="true">闯关</button>
+          <button class="mode-tab" role="tab" id="tab-daily" data-mode="daily" aria-selected="false">
+            每日挑战<span id="tab-mark"></span>
+          </button>
+        </div>
+        <span id="tab-note"></span>
+        </div>
+
+        <!-- 新增：每日挑战状态卡（仅每日挑战模式显示） -->
+        <section class="daily-card" id="daily-card" aria-label="今天的每日挑战" hidden>
+          <span class="daily-date" id="daily-date">12月2日</span>
+          <span class="daily-item"><span class="k">今天最好成绩</span><output class="v" id="daily-best" aria-label="今天最好成绩">0</output></span>
+          <span class="daily-item" id="daily-status"></span>
+          <span class="daily-item streak" id="daily-streak" hidden>
+            <span class="k">连续完成</span><output class="v" id="streak-cur" aria-label="连续完成天数">0</output><span class="k">天</span>
+            <span class="k">· 最长</span><output class="v" id="streak-max" aria-label="最长连续完成天数">0</output><span class="k">天</span>
+          </span>
+        </section>
+
+        <!-- 信息栏：闯关模式与现状完全相同（5 项 + 静音）；每日挑战模式为 3 项 + 静音 -->
+        <header class="hud" id="hud"></header>
+
+        <div class="board-area">
+          <div class="board-wrap" id="board-wrap">
+            <div class="board" id="board" role="group" aria-label="棋盘"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="intro" id="intro" aria-labelledby="intro-title"></section>
+    </main>
+
+    <!-- 原型控制面板：只用于演示各种状态，不属于产品界面 -->
+    <details class="proto-panel" id="proto-panel">
+      <summary>原型控制（非产品界面）</summary>
+      <div class="body">
+        <p>模拟日期：<b id="p-date"></b>　<span id="p-mode"></span></p>
+
+        <h3>本机已记下的每日挑战成绩（切换后重新开始今天这一局）</h3>
+        <div id="p-scenarios"></div>
+
+        <h3>本局</h3>
+        <button data-act="win">直接达到目标（完成）</button>
+        <button data-act="lose">步数用完未达标</button>
+        <button data-act="step">走一步（+得分）</button>
+        <p>也可以在棋盘上先后点两个相邻方块交换（示意：不按真实规则消除，每次固定加分、扣 1 步）。</p>
+
+        <h3>时间与页面</h3>
+        <button data-act="nextday">跨到下一天（本地 0 点后）</button>
+        <button data-act="skipday">隔一天不玩（中断一天）</button>
+        <button data-act="reload">刷新页面</button>
+        <button data-act="clear">另一个浏览器 / 清除本站数据</button>
+
+        <h3>显示</h3>
+        <button data-act="tbd" id="btn-tbd">显示规则编号标注（R1–R9，均已定）</button>
+        <p><a href="devices.html">在电脑窗口与手机竖屏两种尺寸并排查看</a>　·　<a href="ROUNDS.md">ROUNDS.md</a></p>
+      </div>
+    </details>
+
+    <script src="proto.js"></script>
+  </body>
+</html>

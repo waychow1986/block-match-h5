@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>方块换换（原型）：电脑与手机竖屏对照</title>
+    <style>
+      body { margin: 0; padding: 12px; background: #e9e9ef; font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #222; }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      p { margin: 0 0 12px; font-size: 13px; color: #555; }
+      .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+      figure { margin: 0; }
+      figcaption { font-size: 13px; margin-bottom: 4px; font-weight: 600; }
+      iframe { border: 1px solid #999; border-radius: 8px; background: #14141c; }
+      .phone iframe { width: 390px; height: 844px; border-radius: 24px; border: 8px solid #222; }
+      .desktop iframe { width: 1024px; height: 700px; max-width: calc(100vw - 40px); }
+    </style>
+  </head>
+  <body>
+    <h1>电脑窗口与手机竖屏对照</h1>
+    <p>两个框各自独立运行同一个原型（<a href="index.html">单独打开</a>）。两者模拟的是同一天，可以对照每日挑战的初始棋盘完全相同（意图 AC-2 的样子）。</p>
+    <div class="row">
+      <figure class="phone">
+        <figcaption>手机竖屏 390 × 844</figcaption>
+        <iframe src="index.html" title="手机竖屏"></iframe>
+      </figure>
+      <figure class="desktop">
+        <figcaption>电脑窗口 1024 × 700</figcaption>
+        <iframe src="index.html" title="电脑窗口"></iframe>
+      </figure>
+    </div>
+  </body>
+</html>

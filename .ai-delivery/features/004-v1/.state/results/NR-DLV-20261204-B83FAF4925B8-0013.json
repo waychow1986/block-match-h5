@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出编码计划：只改 src/storage/dailyRecord.ts，在已完成日期上记录截至该日的连续天数 run 并在补完较早一天时向后更新，连续天数取最近完成日的 run；旧记录读取时补值、显示不变；先写单元、集成与两个页面跨零点的端到端复现测试并确认在旧代码上失败；依赖与部署声明不变；需技术负责人在批准时一并确认修改一条与规格 FR-003 冲突的既有单元测试期望（计划 R-1）。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/004-v1/plan.md",
+    ".ai-delivery/features/004-v1/runtime/deployment.json",
+    ".ai-delivery/features/004-v1/.state/results/NR-DLV-20261204-B83FAF4925B8-0013.json"
+  ],
+  "narrowings": [
+    "FR-001/FR-002：对更新前已存在、早于更新前最近完成日的已完成日期，连续段长度只能按本机保留的近 7 天记录推算（旧格式未记录更早的信息），仅影响更新前已因本问题变少后再补完相邻较早一天的情况，结果仍不小于补完前的显示值（计划 R-4）。",
+    "FR-002/A-2：补完的一天若比最近写入日期早 7 天以上，其前一天记录已被现有 7 天清理删除，该日按 1 起算；最近完成日的连续天数仍只增不减，不为此改变清理规则（计划 R-5）。"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "390": {
+    "metrics": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "card": {
+        "left": 8,
+        "right": 382,
+        "top": 92.390625,
+        "bottom": 156.390625
+      },
+      "outputs": [
+        {
+          "name": "今天最好成绩",
+          "text": "2800",
+          "left": 276.296875,
+          "right": 317.078125,
+          "visible": true
+        },
+        {
+          "name": "今天是否完成",
+          "text": "✓ 今天已完成",
+          "left": 57.609375,
+          "right": 155.515625,
+          "visible": true
+        },
+        {
+          "name": "连续完成天数",
+          "text": "12",
+          "left": 221.515625,
+          "right": 241.90625,
+          "visible": true
+        },
+        {
+          "name": "最长连续完成天数",
+          "text": "12",
+          "left": 295.984375,
+          "right": 316.375,
+          "visible": true
+        }
+      ],
+      "cardText": "12月4日 每日挑战\n今天最好成绩\n2800\n✓ 今天已完成\n连续完成\n12\n天 · 最长\n12\n天"
+    },
+    "consoleErrors": []
+  },
+  "1440": {
+    "metrics": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "card": {
+        "left": 400,
+        "right": 1040,
+        "top": 92.390625,
+        "bottom": 129.390625
+      },
+      "outputs": [
+        {
+          "name": "今天最好成绩",
+          "text": "2800",
+          "left": 656.921875,
+          "right": 697.703125,
+          "visible": true
+        },
+        {
+          "name": "今天是否完成",
+          "text": "✓ 今天已完成",
+          "left": 711.703125,
+          "right": 809.609375,
+          "visible": true
+        },
+        {
+          "name": "连续完成天数",
+          "text": "12",
+          "left": 875.609375,
+          "right": 896,
+          "visible": true
+        },
+        {
+          "name": "最长连续完成天数",
+          "text": "12",
+          "left": 950.078125,
+          "right": 970.46875,
+          "visible": true
+        }
+      ],
+      "cardText": "12月4日 每日挑战\n今天最好成绩\n2800\n✓ 今天已完成\n连续完成\n12\n天 · 最长\n12\n天"
+    },
+    "consoleErrors": []
+  }
+}

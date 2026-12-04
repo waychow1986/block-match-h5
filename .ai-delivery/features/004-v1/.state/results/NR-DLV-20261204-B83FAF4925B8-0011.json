@@ -1,0 +1,1 @@
+{"schemaVersion":1,"stepId":"spec","result":"done","summary":"按退回意见修订规格：FR-003、SC-002 与不变式限定为“补完一天较早的挑战时”不小于补完前已显示的值，D 日先完成为 1（FR-004）与中断后为 1（FR-005）写明为预期结果，并补充 AC-4 按“已显示的值”的口径说明；其余不变。","asks":[],"outputs":[".ai-delivery/features/004-v1/spec.md",".ai-delivery/features/004-v1/.state/results/NR-DLV-20261204-B83FAF4925B8-0011.json"]}

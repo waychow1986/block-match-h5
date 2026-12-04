@@ -7,6 +7,14 @@
     "source" : {
       "deliveryId" : "DLV-20261202-6A87A2D18387"
     },
+    "lastSeconds" : 65
+  }, {
+    "id" : "SMK-004",
+    "title" : "AC-1 AC-2 AC-5 FR-012: two pages across midnight keep the streak（e2e/daily-streak.spec.ts）",
+    "command" : "npm ci --no-audit --no-fund && PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}\" E2E_BASE_URL=\"$AIDH_SERVICE_WEB_URL\" npx playwright test e2e/daily-streak.spec.ts -g \"AC-1\"",
+    "source" : {
+      "deliveryId" : "DLV-20261204-B83FAF4925B8"
+    },
     "lastSeconds" : null
   } ]
 }

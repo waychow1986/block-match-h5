@@ -1,0 +1,22 @@
+{
+  "developerSetupCommands": [
+    "npm ci"
+  ],
+  "developerValidationCommands": {
+    "staticAnalysis": [
+      "npm run typecheck"
+    ],
+    "build": [
+      "npm run build"
+    ],
+    "developerTests": [
+      "npm run test:unit"
+    ],
+    "integrationTests": [
+      "npm run test:integration"
+    ],
+    "functionalTests": [
+      "npm ci --no-audit --no-fund && PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}\" E2E_BASE_URL=\"$AIDH_SERVICE_WEB_URL\" npx playwright test"
+    ]
+  }
+}

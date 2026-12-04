@@ -1,0 +1,15 @@
+import * as L from './lib.mjs'; import {complete,reloadDaily} from './common.mjs';
+const b=await L.browser(); const out={};
+const ctx=await L.newCtx(b); const A=await ctx.newPage();
+await L.setTime(A,'2026-12-03T10:00'); await L.openDaily(A); out.open=await L.card(A); out.store0=await L.store(A);
+out.d1203={dialog:await complete(A),card:await L.card(A)}; await L.shot(A,'ac6-01-1203-completed.png');
+await L.setTime(A,'2026-12-04T10:00'); await A.getByRole('button',{name:'再玩一次'}).click(); await L.waitIdle(A);
+out.d1204_open=await L.card(A);
+out.d1204={dialog:await complete(A),card:await L.card(A)}; await L.shot(A,'ac6-02-1204-completed.png');
+await A.getByRole('button',{name:'再玩一次'}).click(); await L.waitIdle(A);
+out.d1204_again={dialog:await complete(A),card:await L.card(A),store:JSON.parse(await L.store(A))}; await L.shot(A,'ac6-03-1204-completed-again.png');
+await L.setTime(A,'2026-12-06T10:00'); await A.getByRole('button',{name:'再玩一次'}).click(); await L.waitIdle(A);
+out.d1206_open=await L.card(A);
+out.d1206={dialog:await complete(A),card:await L.card(A),store:JSON.parse(await L.store(A))}; await L.shot(A,'ac6-04-1206-after-gap-completed.png');
+await reloadDaily(A); out.reload=await L.card(A); await L.shot(A,'ac6-05-reloaded.png');
+L.save('ac6-data.json',out); console.log(JSON.stringify(out,null,1)); await b.close();

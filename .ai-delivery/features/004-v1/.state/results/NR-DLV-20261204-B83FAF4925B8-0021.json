@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按分支代码更新系统现状：每日挑战记录新增已完成日期的 run 字段、旧记录补齐、按实际完成日期计算连续天数的 complete 与合并规则，以及新增的 dailyStreak 集成测试与 daily-streak 端到端用例，均附出处。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}

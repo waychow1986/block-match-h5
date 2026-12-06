@@ -1,0 +1,208 @@
+{
+  "open": {
+    "text": "12月3日 每日挑战 今天最好成绩 0 今天未完成",
+    "date": "2026-12-03",
+    "done": "false",
+    "streakVisible": [
+      {
+        "name": "连续完成天数",
+        "value": "0",
+        "hidden": true
+      },
+      {
+        "name": "最长连续完成天数",
+        "value": "0",
+        "hidden": true
+      }
+    ]
+  },
+  "store0": null,
+  "d1203": {
+    "dialog": {
+      "kind": "dailyCleared",
+      "text": "今日挑战完成 12月3日 每日挑战 本次得分 3190新纪录 今天最好成绩 3190 连续完成 1 天 · 最长 1 天 再玩一次 回到闯关"
+    },
+    "card": {
+      "text": "12月3日 每日挑战 今天最好成绩 3190 ✓ 今天已完成 连续完成 1 天 · 最长 1 天",
+      "date": "2026-12-03",
+      "done": "true",
+      "streakVisible": [
+        {
+          "name": "连续完成天数",
+          "value": "1",
+          "hidden": false
+        },
+        {
+          "name": "最长连续完成天数",
+          "value": "1",
+          "hidden": false
+        }
+      ]
+    }
+  },
+  "d1204_open": {
+    "text": "12月4日 每日挑战 今天最好成绩 0 今天未完成",
+    "date": "2026-12-04",
+    "done": "false",
+    "streakVisible": [
+      {
+        "name": "连续完成天数",
+        "value": "1",
+        "hidden": true
+      },
+      {
+        "name": "最长连续完成天数",
+        "value": "1",
+        "hidden": true
+      }
+    ]
+  },
+  "d1204": {
+    "dialog": {
+      "kind": "dailyCleared",
+      "text": "今日挑战完成 12月4日 每日挑战 本次得分 3090新纪录 今天最好成绩 3090 连续完成 2 天 · 最长 2 天 再玩一次 回到闯关"
+    },
+    "card": {
+      "text": "12月4日 每日挑战 今天最好成绩 3090 ✓ 今天已完成 连续完成 2 天 · 最长 2 天",
+      "date": "2026-12-04",
+      "done": "true",
+      "streakVisible": [
+        {
+          "name": "连续完成天数",
+          "value": "2",
+          "hidden": false
+        },
+        {
+          "name": "最长连续完成天数",
+          "value": "2",
+          "hidden": false
+        }
+      ]
+    }
+  },
+  "d1204_again": {
+    "dialog": {
+      "kind": "dailyCleared",
+      "text": "今日挑战完成 12月4日 每日挑战 本次得分 2770 今天最好成绩 3090 连续完成 2 天 · 最长 2 天 再玩一次 回到闯关"
+    },
+    "card": {
+      "text": "12月4日 每日挑战 今天最好成绩 3090 ✓ 今天已完成 连续完成 2 天 · 最长 2 天",
+      "date": "2026-12-04",
+      "done": "true",
+      "streakVisible": [
+        {
+          "name": "连续完成天数",
+          "value": "2",
+          "hidden": false
+        },
+        {
+          "name": "最长连续完成天数",
+          "value": "2",
+          "hidden": false
+        }
+      ]
+    },
+    "store": {
+      "v": 1,
+      "days": {
+        "2026-12-03": {
+          "best": 3190,
+          "done": true,
+          "run": 1
+        },
+        "2026-12-04": {
+          "best": 3090,
+          "done": true,
+          "run": 2
+        }
+      },
+      "streak": {
+        "last": "2026-12-04",
+        "current": 2,
+        "longest": 2
+      }
+    }
+  },
+  "d1206_open": {
+    "text": "12月6日 每日挑战 今天最好成绩 0 今天未完成",
+    "date": "2026-12-06",
+    "done": "false",
+    "streakVisible": [
+      {
+        "name": "连续完成天数",
+        "value": "2",
+        "hidden": true
+      },
+      {
+        "name": "最长连续完成天数",
+        "value": "2",
+        "hidden": true
+      }
+    ]
+  },
+  "d1206": {
+    "dialog": {
+      "kind": "dailyCleared",
+      "text": "今日挑战完成 12月6日 每日挑战 本次得分 2880新纪录 今天最好成绩 2880 连续完成 1 天 · 最长 2 天 再玩一次 回到闯关"
+    },
+    "card": {
+      "text": "12月6日 每日挑战 今天最好成绩 2880 ✓ 今天已完成 连续完成 1 天 · 最长 2 天",
+      "date": "2026-12-06",
+      "done": "true",
+      "streakVisible": [
+        {
+          "name": "连续完成天数",
+          "value": "1",
+          "hidden": false
+        },
+        {
+          "name": "最长连续完成天数",
+          "value": "2",
+          "hidden": false
+        }
+      ]
+    },
+    "store": {
+      "v": 1,
+      "days": {
+        "2026-12-03": {
+          "best": 3190,
+          "done": true,
+          "run": 1
+        },
+        "2026-12-04": {
+          "best": 3090,
+          "done": true,
+          "run": 2
+        },
+        "2026-12-06": {
+          "best": 2880,
+          "done": true,
+          "run": 1
+        }
+      },
+      "streak": {
+        "last": "2026-12-06",
+        "current": 1,
+        "longest": 2
+      }
+    }
+  },
+  "reload": {
+    "text": "12月6日 每日挑战 今天最好成绩 2880 ✓ 今天已完成 连续完成 1 天 · 最长 2 天",
+    "date": "2026-12-06",
+    "done": "true",
+    "streakVisible": [
+      {
+        "name": "连续完成天数",
+        "value": "1",
+        "hidden": false
+      },
+      {
+        "name": "最长连续完成天数",
+        "value": "2",
+        "hidden": false
+      }
+    ]
+  }
+}

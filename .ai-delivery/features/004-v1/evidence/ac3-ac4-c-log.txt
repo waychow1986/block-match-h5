@@ -1,0 +1,3 @@
+[2026-12-04T18:44:34.223Z] screenshot ac4-01-pageB-D-and-Dplus1-completed.png
+[2026-12-04T18:45:06.881Z] screenshot ac4-02-pageA-Dm2-completed-late.png
+[2026-12-04T18:45:07.384Z] screenshot ac4-03-pageB-reloaded.png

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "根因：dailyRecord.complete 只看 streak.last 是否为前一天，页面乙先完成 D 日后覆盖了“截至 D-2 连续 N 天”，补完 D-1 时记为 1；修复为每个已完成日期记 run（截至该日连续天数）并向后接上，旧记录只在内存补值、显示不变。复现测试在旧代码上失败（单元 16 条失败，U-1 得 1 而非 12；集成 IT-1 与端到端 E-1 提示为“连续完成 1 天 · 最长 11 天”），修复后通过。本会话运行：typecheck、build（通过，约 3 秒）；单元 129 条通过（约 2 秒）；集成 63 条通过（约 4 秒）；本地端到端 e2e/daily-streak.spec.ts desktop+mobile 6 条通过（1.6 分钟）。未运行：既有端到端用例与冒烟集（由平台在测试环境执行），未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "src/storage/dailyRecord.ts",
+    "tests/unit/dailyRecord.test.ts",
+    "tests/integration/dailyStreak.test.ts",
+    "e2e/daily-streak.spec.ts",
+    "README.md",
+    ".ai-delivery/features/004-v1/plan.md",
+    ".ai-delivery/features/004-v1/runtime/deployment.json",
+    ".ai-delivery/features/004-v1/reports/implementation.md",
+    ".ai-delivery/features/004-v1/reports/screenshots/LF-001.png"
+  ]
+}

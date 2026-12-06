@@ -1,0 +1,9 @@
+[2026-12-04T18:29:53.443Z] ac1-d attempt 1
+[2026-12-04T18:29:55.361Z] screenshot ac1-d-01-pageA-2312-03-2330-one-move.png
+[2026-12-04T18:30:34.673Z] screenshot ac1-d-02-pageB-D-completed.png
+[2026-12-04T18:31:11.658Z] screenshot ac1-d-03-pageA-Dm1-completed.png
+[2026-12-04T18:31:12.913Z] screenshot ac1-d-04-pageB-after-next-record.png
+[2026-12-04T18:31:13.407Z] screenshot ac1-d-05-pageB-reloaded.png
+[2026-12-04T18:31:13.948Z] screenshot ac1-d-06-pageC-new.png
+[2026-12-04T18:31:55.486Z] screenshot ac1-d-07-Dplus1-completed.png
+[2026-12-04T18:31:55.972Z] screenshot ac1-d-08-Dplus1-reloaded.png

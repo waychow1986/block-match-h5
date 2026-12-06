@@ -1,0 +1,214 @@
+{
+  "a_seed": {
+    "v": 1,
+    "days": {
+      "2026-12-03": {
+        "best": 2600,
+        "done": true
+      },
+      "2026-12-04": {
+        "best": 2800,
+        "done": true
+      }
+    },
+    "streak": {
+      "last": "2026-12-04",
+      "current": 10,
+      "longest": 15
+    }
+  },
+  "a_open": {
+    "text": "12月4日 每日挑战 今天最好成绩 2800 ✓ 今天已完成 连续完成 10 天 · 最长 15 天",
+    "date": "2026-12-04",
+    "done": "true",
+    "streakVisible": [
+      {
+        "name": "连续完成天数",
+        "value": "10",
+        "hidden": false
+      },
+      {
+        "name": "最长连续完成天数",
+        "value": "15",
+        "hidden": false
+      }
+    ]
+  },
+  "a_store_after_open": "{\"v\":1,\"days\":{\"2026-12-03\":{\"best\":2600,\"done\":true},\"2026-12-04\":{\"best\":2800,\"done\":true}},\"streak\":{\"last\":\"2026-12-04\",\"current\":10,\"longest\":15}}",
+  "a_reload": {
+    "text": "12月4日 每日挑战 今天最好成绩 2800 ✓ 今天已完成 连续完成 10 天 · 最长 15 天",
+    "date": "2026-12-04",
+    "done": "true",
+    "streakVisible": [
+      {
+        "name": "连续完成天数",
+        "value": "10",
+        "hidden": false
+      },
+      {
+        "name": "最长连续完成天数",
+        "value": "15",
+        "hidden": false
+      }
+    ]
+  },
+  "a_store_after_reload": "{\"v\":1,\"days\":{\"2026-12-03\":{\"best\":2600,\"done\":true},\"2026-12-04\":{\"best\":2800,\"done\":true}},\"streak\":{\"last\":\"2026-12-04\",\"current\":10,\"longest\":15}}",
+  "a_Dp1_open": {
+    "text": "12月5日 每日挑战 今天最好成绩 0 今天未完成",
+    "date": "2026-12-05",
+    "done": "false",
+    "streakVisible": [
+      {
+        "name": "连续完成天数",
+        "value": "10",
+        "hidden": true
+      },
+      {
+        "name": "最长连续完成天数",
+        "value": "15",
+        "hidden": true
+      }
+    ]
+  },
+  "a_Dp1": {
+    "dialog": {
+      "kind": "dailyCleared",
+      "text": "今日挑战完成 12月5日 每日挑战 本次得分 2900新纪录 今天最好成绩 2900 连续完成 11 天 · 最长 15 天 再玩一次 回到闯关"
+    },
+    "card": {
+      "text": "12月5日 每日挑战 今天最好成绩 2900 ✓ 今天已完成 连续完成 11 天 · 最长 15 天",
+      "date": "2026-12-05",
+      "done": "true",
+      "streakVisible": [
+        {
+          "name": "连续完成天数",
+          "value": "11",
+          "hidden": false
+        },
+        {
+          "name": "最长连续完成天数",
+          "value": "15",
+          "hidden": false
+        }
+      ]
+    },
+    "store": {
+      "v": 1,
+      "days": {
+        "2026-12-03": {
+          "best": 2600,
+          "done": true,
+          "run": 1
+        },
+        "2026-12-04": {
+          "best": 2800,
+          "done": true,
+          "run": 10
+        },
+        "2026-12-05": {
+          "best": 2900,
+          "done": true,
+          "run": 11
+        }
+      },
+      "streak": {
+        "last": "2026-12-05",
+        "current": 11,
+        "longest": 15
+      }
+    }
+  },
+  "b_seed": {
+    "v": 1,
+    "days": {
+      "2026-12-02": {
+        "best": 2600,
+        "done": true
+      },
+      "2026-12-03": {
+        "best": 2650,
+        "done": true
+      },
+      "2026-12-04": {
+        "best": 2800,
+        "done": true
+      }
+    },
+    "streak": {
+      "last": "2026-12-03",
+      "current": 1,
+      "longest": 10
+    }
+  },
+  "b_open": {
+    "text": "12月4日 每日挑战 今天最好成绩 2800 ✓ 今天已完成 连续完成 1 天 · 最长 10 天",
+    "date": "2026-12-04",
+    "done": "true",
+    "streakVisible": [
+      {
+        "name": "连续完成天数",
+        "value": "1",
+        "hidden": false
+      },
+      {
+        "name": "最长连续完成天数",
+        "value": "10",
+        "hidden": false
+      }
+    ]
+  },
+  "b_store_after_open": "{\"v\":1,\"days\":{\"2026-12-02\":{\"best\":2600,\"done\":true},\"2026-12-03\":{\"best\":2650,\"done\":true},\"2026-12-04\":{\"best\":2800,\"done\":true}},\"streak\":{\"last\":\"2026-12-03\",\"current\":1,\"longest\":10}}",
+  "b_Dp1": {
+    "dialog": {
+      "kind": "dailyCleared",
+      "text": "今日挑战完成 12月5日 每日挑战 本次得分 2510新纪录 今天最好成绩 2510 连续完成 2 天 · 最长 10 天 再玩一次 回到闯关"
+    },
+    "card": {
+      "text": "12月5日 每日挑战 今天最好成绩 2510 ✓ 今天已完成 连续完成 2 天 · 最长 10 天",
+      "date": "2026-12-05",
+      "done": "true",
+      "streakVisible": [
+        {
+          "name": "连续完成天数",
+          "value": "2",
+          "hidden": false
+        },
+        {
+          "name": "最长连续完成天数",
+          "value": "10",
+          "hidden": false
+        }
+      ]
+    },
+    "store": {
+      "v": 1,
+      "days": {
+        "2026-12-02": {
+          "best": 2600,
+          "done": true,
+          "run": 1
+        },
+        "2026-12-03": {
+          "best": 2650,
+          "done": true,
+          "run": 1
+        },
+        "2026-12-04": {
+          "best": 2800,
+          "done": true,
+          "run": 1
+        },
+        "2026-12-05": {
+          "best": 2510,
+          "done": true,
+          "run": 2
+        }
+      },
+      "streak": {
+        "last": "2026-12-05",
+        "current": 2,
+        "longest": 10
+      }
+    }
+  }
+}

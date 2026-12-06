@@ -1,6 +1,6 @@
 # 系统现状：block-match-h5（交换三消小游戏“方块换换”）
 
-本文只记录仓库代码中已有的事实，每条标注出处（仓库相对路径）。依据：交付 DLV-20261202-6A87A2D18387 V1（`.ai-delivery/features/003-v1/`）分支上的代码；该交付在原闯关模式之外增加了“每日挑战”模式（模式页签、按本地日期生成的每日棋盘、每日成绩与连续天数的本机记录）。此前交付 DLV-20261127-5E1CB775C860 V1（`.ai-delivery/features/002-v1/`）把原“点击相连同色方块消除”玩法整体替换为交换三消玩法，原玩法的代码已不存在。
+本文只记录仓库代码中已有的事实，每条标注出处（仓库相对路径）。依据：交付 DLV-20261204-B83FAF4925B8 V1（`.ai-delivery/features/004-v1/`）分支上的代码；该交付为缺陷修复，改为按各日期是否完成计算每日挑战的连续完成天数（两个页面跨零点完成时不再被算少），生产代码只改动 `src/storage/dailyRecord.ts`，另增测试并更新 `README.md`。此前交付 DLV-20261202-6A87A2D18387 V1（`.ai-delivery/features/003-v1/`）分支上的代码；该交付在原闯关模式之外增加了“每日挑战”模式（模式页签、按本地日期生成的每日棋盘、每日成绩与连续天数的本机记录）。此前交付 DLV-20261127-5E1CB775C860 V1（`.ai-delivery/features/002-v1/`）把原“点击相连同色方块消除”玩法整体替换为交换三消玩法，原玩法的代码已不存在。
 
 ## 1. 系统概览
 
@@ -35,7 +35,7 @@
 | `src/game/scoring.ts` | 计分：`pointsFor(tiles, round)` | `src/game/scoring.ts` |
 | `src/game/rng.ts` | 随机数：`mulberry32(seed)`、`randomSeed()` | `src/game/rng.ts` |
 | `src/storage/highScore.ts` | 本机存储：通用只增整数存储 `createMaxStore`，及其实例 `createHighScoreStore`（历史最高分）、`createLevelStore`（已到达关卡）；`browserStorage`、`HIGH_SCORE_KEY`、`LEVEL_KEY`、`StorageLike` | `src/storage/highScore.ts` |
-| `src/storage/dailyRecord.ts` | 每日挑战本机记录：`createDailyStore`（各日期最好成绩与是否完成、当前与最长连续完成天数）、`DAILY_KEY`、`DayRecord`、`Streak`、`DailyStore` | `src/storage/dailyRecord.ts` |
+| `src/storage/dailyRecord.ts` | 每日挑战本机记录：`createDailyStore`（各日期最好成绩与是否完成、已完成日期截至该日的连续天数、当前与最长连续完成天数）、`DAILY_KEY`、`DayRecord`、`Streak`、`DailyStore` | `src/storage/dailyRecord.ts` |
 | `src/audio/sound.ts` | Web Audio 合成音效、音频解锁/恢复与静音：`createSound` | `src/audio/sound.ts` |
 | `src/ui/shell.ts` | `GameShell`：整页结构（标题、模式页签、两个模式面板、对应的说明）、模式切换、共用音效与音频解锁、本地 0 点与切回页面时的日期检查 | `src/ui/shell.ts` |
 | `src/ui/controller.ts` | `GameController`：一个模式面板内的一局游戏，把规则、棋盘视图、信息栏、提示层、输入、空闲提示与音效连在一起；模式差异由 `PlayMode` 接口提供 | `src/ui/controller.ts` |
@@ -51,8 +51,8 @@
 | `src/ui/anim.ts` | `animate()`：Web Animations API 的安全包装；当前 `src/` 中没有模块引入它 | `src/ui/anim.ts` |
 | `src/styles/main.css` | 全部样式：首屏布局、标题与说明、模式页签与面板、每日挑战状态卡与结束提示、方块立体效果、六种配色、特殊方块外观、选中/提示/消除动画、提示层 | `src/styles/main.css` |
 | `tests/unit/` | 单元测试（node 环境）：board、cascade、daily、dailyRecord、game、highScore、levels、rng、scoring | `tests/unit/*.test.ts`、`vite.config.ts` |
-| `tests/integration/` | 集成测试（happy-dom）：audio、controller、daily、dailyDay、intro、swap，辅助 `helpers.ts`、`dailyHelpers.ts` | `tests/integration/*`、`vite.config.ts` |
-| `e2e/` | Playwright 端到端用例：play、highscore、effects、mute、mobile-audio、layout、intro、daily-play、daily-days、daily-record、daily-layout，辅助 `helpers.ts`、`daily-helpers.ts`、`audio-policy.ts` | `e2e/*`、`playwright.config.ts` |
+| `tests/integration/` | 集成测试（happy-dom）：audio、controller、daily、dailyDay、dailyStreak、intro、swap，辅助 `helpers.ts`、`dailyHelpers.ts` | `tests/integration/*`、`vite.config.ts` |
+| `e2e/` | Playwright 端到端用例：play、highscore、effects、mute、mobile-audio、layout、intro、daily-play、daily-days、daily-record、daily-layout、daily-streak，辅助 `helpers.ts`、`daily-helpers.ts`、`audio-policy.ts` | `e2e/*`、`playwright.config.ts` |
 | `deploy/nginx.conf` | 容器内 nginx 站点配置 | `deploy/nginx.conf` |
 | `docs/deployment.json`、`docs/dependencies.json` | 部署声明与依赖声明 | `docs/*.json` |
 
@@ -133,11 +133,14 @@
 
 ### 5.6 本机存储（每日挑战记录）
 
-- 键 `swap-match.daily`（`DAILY_KEY`），值为 JSON：`{ v: 1, days: { "YYYY-MM-DD": { best, done } }, streak: { last, current, longest } }`；`last` 为最近一次计入连续的完成日期或 `null`（出处：`src/storage/dailyRecord.ts`）。
-- 解析：JSON 不合法、`v` 不为 1、日期键不是 `YYYY-MM-DD` 形式、数值不是非负安全整数、`done` 不是布尔、`longest < current` 或 `current > 0` 而 `last` 为 `null` 时，整个记录按空记录处理（出处：`src/storage/dailyRecord.ts` `parse`）。
-- `day(date)`：返回该日期的 `{ best, done }`，没有记录时为 `{ best: 0, done: false }`；`streak()` 返回 `{ current, longest }`（出处：`src/storage/dailyRecord.ts`）。
-- `offerScore(date, score)`：`score` 严格大于该日期当前最好成绩时更新；`complete(date)`：该日期尚未完成时标记完成，并更新连续天数——`last` 为前一天时 `current + 1`，否则为 1；`longest = max(longest, current)`；同一日期再次完成不再计数（出处：`src/storage/dailyRecord.ts`）。
-- 每次写入前重新读取存储并与内存值合并（最好成绩取较大值、完成取或、连续天数取 `last` 较晚者，相同时取 `current` 较大者，`longest` 取最大），再按需修改并写回；写入时删除早于写入日期 7 天（`KEEP_DAYS`）的日期记录；读写抛错或存储不可用时只保留内存中的值、不提示（出处：`src/storage/dailyRecord.ts` `createDailyStore`、`merge`）。
+- 键 `swap-match.daily`（`DAILY_KEY`），值为 JSON：`{ v: 1, days: { "YYYY-MM-DD": { best, done, run? } }, streak: { last, current, longest } }`；`run` 只出现在已完成的日期上，为截至该日（含）连着完成的天数（`DayRecord.run`，交付 004 新增，`v` 仍为 1）；`last` 为当前连续天数所对应的完成日期或 `null`（出处：`src/storage/dailyRecord.ts` `DayRecord`、`Data`、`complete`）。
+- 解析：JSON 不合法、`v` 不为 1、日期键不是 `YYYY-MM-DD` 形式、数值不是非负安全整数、`done` 不是布尔、`run` 存在但不是正安全整数、`longest < current` 或 `current > 0` 而 `last` 为 `null` 时，整个记录按空记录处理；未完成日期上的 `run` 读取时丢弃（出处：`src/storage/dailyRecord.ts` `parse`）。
+- 补齐缺失的 `run`（`withRuns`，在解析与合并后执行，只改内存中的值，不立即写回）：已完成但没有 `run` 的日期（更新前保存的记录，或旧版本页面写回的记录）按日期从早到晚处理，日期不早于 `streak.last` 的取 `max(current, 1)`，更早的取前一天的 `run + 1`；因此更新前已有的当前与最长连续天数按原值显示（出处：`src/storage/dailyRecord.ts` `withRuns`、`parse`、`merge`）。
+- 某日期的 `run`（`runOf`）：该日期已完成时取其 `run`；否则若该日期等于 `streak.last`（如最近完成日的记录已被 7 天清理删除）取 `streak.current`；否则为 0（出处：`src/storage/dailyRecord.ts` `runOf`）。
+- `day(date)`：返回该日期的 `{ best, done }`（不含 `run`），没有记录时为 `{ best: 0, done: false }`；`streak()` 返回 `{ current, longest }`（出处：`src/storage/dailyRecord.ts`）。
+- `offerScore(date, score)`：`score` 严格大于该日期当前最好成绩时更新（出处：`src/storage/dailyRecord.ts`）。
+- `complete(date)`：该日期已完成时不做任何改动（同一日期再次完成不再计数）；否则标记完成，`run = 前一天的 run + 1`（前一天未完成为 1），再从该日向后逐日检查：紧接着的已完成日期的 `run` 小于“前一日 run + 1”时提升为该值（只增不减），遇到未完成日期或无需提升时停止；随后 `streak.last` 取原 `last` 与最近完成日期中较晚者，`current` 取该日期的 `run`（该日期无记录时保留原 `current`），`longest = max(longest, current)`。连续天数因此只取决于各日期是否完成，与在哪个页面、按什么顺序完成无关；补完较早的、与最近完成日不相连的日期时当前连续天数不变（出处：`src/storage/dailyRecord.ts` `complete`；测试 `tests/unit/dailyRecord.test.ts` “streak by actual completed days (DLV-20261204)”）。
+- 每次写入前重新读取存储并与内存值合并（最好成绩取较大值、完成取或、`run` 取较大值、连续天数取 `last` 较晚者，相同时取 `current` 较大者，`longest` 取最大，合并后再补齐缺失的 `run`），再按需修改并写回；写入时删除早于写入日期 7 天（`KEEP_DAYS`）的日期记录；读写抛错或存储不可用时只保留内存中的值、不提示（出处：`src/storage/dailyRecord.ts` `createDailyStore`、`merge`）。
 - 每日挑战中每次有效交换后立即 `offerScore(本局日期, 本局得分)`，判定为完成时再 `complete(本局日期)`，随后刷新状态卡与页签标记（出处：`src/ui/modes.ts` `dailyMode.recordSwap`）。
 
 ## 6. 界面与交互约定
@@ -218,8 +221,8 @@
 
 - 单元测试覆盖 `src/game/*`（board、cascade、daily、game、levels、rng、scoring）与 `src/storage/highScore.ts`、`src/storage/dailyRecord.ts`，在 node 环境运行；棋盘样例用 `parseGrid` 文本表示（`0`–`5` 普通方块、`A`–`F` 横向消除方块、`a`–`f` 纵向消除方块、`*` 彩色消除方块）（出处：`tests/unit/`、`src/game/board.ts`、`vite.config.ts`）。
 - 集成测试在 happy-dom 中通过 `mountGame(root, { rng: mulberry32(种子), storage? })` 挂载游戏，按方块可访问名称末尾“第{行}行第{列}列”定位方块，派发 Pointer 事件模拟轻点、先后点选与拖动；用假时钟推进动画，`SETTLE_ALL_MS` 覆盖最长连锁与关卡结束停顿（出处：`tests/integration/helpers.ts`、`tests/integration/*.test.ts`）。
-- 集成测试文件：`controller.test.ts`（信息栏、轻点交换、关卡结束与存储）、`swap.test.ts`（拖动、弹回、逐轮动画、提示层、空闲提示）、`audio.test.ts`（音频解锁、音效与静音）、`intro.test.ts`（标题与“怎么玩”）、`daily.test.ts` 与 `dailyDay.test.ts`（每日挑战：模式切换、状态卡、结束提示、记录与跨日）；`dailyHelpers.ts` 提供按当前显示面板查询（`.mode-pane:not([hidden])`）、页签与输出读取等辅助（出处：`tests/integration/*.test.ts`、`tests/integration/dailyHelpers.ts`）。
+- 集成测试文件：`controller.test.ts`（信息栏、轻点交换、关卡结束与存储）、`swap.test.ts`（拖动、弹回、逐轮动画、提示层、空闲提示）、`audio.test.ts`（音频解锁、音效与静音）、`intro.test.ts`（标题与“怎么玩”）、`daily.test.ts` 与 `dailyDay.test.ts`（每日挑战：模式切换、状态卡、结束提示、记录与跨日）、`dailyStreak.test.ts`（交付 004：两个页面跨零点完成后的连续与最长连续天数）；`dailyHelpers.ts` 提供按当前显示面板查询（`.mode-pane:not([hidden])`）、页签与输出读取等辅助（出处：`tests/integration/*.test.ts`、`tests/integration/dailyHelpers.ts`）。
 - 端到端用例只通过可访问角色与名称读取棋盘与信息栏（`readGrid` 解析方块名称中的颜色、种类与行列）；用例按验收标准命名：`play.spec.ts`（AC-1、AC-3、AC-5、AC-10、AC-11、AC-12）、`highscore.spec.ts`（AC-18）、`effects.spec.ts`（AC-15、AC-19）、`mute.spec.ts`（AC-20）、`mobile-audio.spec.ts`（AC-21，仅手机项目）、`layout.spec.ts`（AC-22）、`intro.spec.ts`（AC-8、AC-9、AC-16、AC-17）（出处：`e2e/helpers.ts`、`e2e/*.spec.ts`、`README.md`）。以上编号为交付 002 的验收标准。
-- 每日挑战端到端用例按交付 003 的验收标准命名：`daily-play.spec.ts`（AC-1、AC-4、AC-12、AC-13）、`daily-days.spec.ts`（AC-2、AC-3、AC-8）、`daily-record.spec.ts`（AC-5、AC-6、AC-7、AC-9、AC-10、AC-14）、`daily-layout.spec.ts`（AC-11）；辅助 `e2e/daily-helpers.ts` 用 `page.clock` 固定本地时间、时区 `Asia/Shanghai`，按角色与名称读取页签、状态卡与输出（出处：`e2e/daily-*.ts`、`README.md`）。
+- 每日挑战端到端用例按交付 003 的验收标准命名：`daily-play.spec.ts`（AC-1、AC-4、AC-12、AC-13）、`daily-days.spec.ts`（AC-2、AC-3、AC-8）、`daily-record.spec.ts`（AC-5、AC-6、AC-7、AC-9、AC-10、AC-14）、`daily-layout.spec.ts`（AC-11）；交付 004 的 `daily-streak.spec.ts`（AC-1、AC-2、AC-3、AC-4、AC-5、AC-7：两个页面跨零点完成、完成顺序互换、更新前已有的记录）；辅助 `e2e/daily-helpers.ts` 用 `page.clock` 固定本地时间、时区 `Asia/Shanghai`，按角色与名称读取页签、状态卡与输出（出处：`e2e/daily-*.ts`、`README.md`）。
 - `e2e/audio-policy.ts` 的 `installStrictAudio` 在页面中模拟严格的自动播放策略（只有在用户激活事件中恢复的 `AudioContext` 才会发声）并记录音频日志，`audioLog` 读取该日志（出处：`e2e/audio-policy.ts`）。
 - 测试可通过 `mountGame(root, { rng, storage })` 注入确定性随机数与存储（出处：`src/app.ts`）。
